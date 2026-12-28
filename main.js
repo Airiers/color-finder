@@ -195,29 +195,50 @@ function getRandomColor() {
 }
 
 let source;
+let sourceTimestamp = 0;
 
 async function setColor() {
   const img = document.querySelector("#svg");
   if (!img) return;
 
-  source ??= fetch(img.src).then(async (response) => ({
-    svgText: await response.text(),
-    nom: img.alt,
-    height: "150px",
-  }));
+  const maintenant = Date.now();
+
+  if (!source || maintenant - sourceTimestamp >= 300000) {
+    sourceTimestamp = maintenant;
+
+    source = fetch(img.src)
+      .then(async (response) => {
+        if (!response.ok) {
+          throw new Error(`Erreur HTTP : ${response.status}`);
+        }
+
+        return {
+          svgText: await response.text(),
+          nom: img.alt,
+          height: "150px",
+        };
+      })
+      .catch((error) => {
+        source = undefined;
+        throw error;
+      });
+  }
 
   const { svgText, nom, height } = await source;
 
   const doc = new DOMParser().parseFromString(svgText, "image/svg+xml");
+
   const svgElement = doc.documentElement;
 
   svgElement.id = img.id;
+
   if (height) {
     svgElement.setAttribute("height", "150");
     svgElement.setAttribute("width", "auto");
   }
 
   const { r, g, b } = picker.getValue();
+
   replaceColor(svgElement, nom, rgbToHex(r, g, b), couleursJson);
 
   document.querySelector("#svg").replaceWith(svgElement);
