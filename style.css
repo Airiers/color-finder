@@ -1,0 +1,86 @@
+body {
+  background-color: rgb(25, 25, 25);
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+}
+
+p {
+  margin-top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  color: transparent;
+  text-shadow:
+    5px 5px 0px #07bccc,
+    7px 7px 0px #e601c0,
+    10px 10px 0px #e9019a,
+    12px 12px 0px #f40468;
+  font-size: 50px;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+.rgb-picker {
+  width: 300px;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  border-radius: 12px;
+  background: #222;
+  color: white;
+}
+
+.rgb-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 15px 0;
+}
+
+.rgb-row label {
+  width: 20px;
+  font-weight: bold;
+}
+
+.rgb-row input {
+  flex: 1;
+  cursor: pointer;
+}
+
+.rgb-row output {
+  width: 30px;
+  text-align: right;
+}
+
+#preview {
+  height: 65px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  background: rgb(128, 128, 128);
+}
+
+#rgb-value {
+  text-align: center;
+  font-family: monospace;
+}
+
+#img {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: center;
+}

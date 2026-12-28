@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Color Finder</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="button.css" />
+    <script src="main.js" defer></script>
+  </head>
+  <body>
+    <div class="main">
+      <div id="img"></div>
+      <div class="rgb-picker">
+        <div id="preview"></div>
+
+        <div class="rgb-row">
+          <label style="color: #ff5555">R</label>
+          <input id="red" type="range" min="0" max="255" value="128" />
+          <output id="red-value">128</output>
+        </div>
+
+        <div class="rgb-row">
+          <label style="color: #55ff55">G</label>
+          <input id="green" type="range" min="0" max="255" value="128" />
+          <output id="green-value">128</output>
+        </div>
+
+        <div class="rgb-row">
+          <label style="color: #5599ff">B</label>
+          <input id="blue" type="range" min="0" max="255" value="128" />
+          <output id="blue-value">128</output>
+        </div>
+
+        <div id="rgb-value">rgb(128, 128, 128)</div>
+      </div>
+      <div class="msg">
+        <button class="button-63" type="button" id="button">Valider</button>
+        <p id="score"></p>
+      </div>
+    </div>
+  </body>
+</html>
